@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Upgrade (RAM/Armazenamento)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 550px;
+            width: 100%;
+        }
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-top: 4px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4f46e5; /* Índigo */
+            cursor: pointer;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            margin-top: -8px;
+        }
+        .input-readonly {
+            background-color: #e5e7eb;
+            cursor: default;
+            color: #4b5563;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container bg-white shadow-2xl rounded-xl p-6 md:p-8 mt-4">
+    <h1 class="text-3xl font-extrabold text-center text-gray-900 mb-2">
+        Calculadora de Valor de Upgrade
+    </h1>
+    <p class="text-center text-gray-500 mb-8">
+        Escolha o modelo para comparar a versão base com a versão mais potente.
+    </p>
+
+    <!-- Seção de Seleção do Modelo -->
+    <div class="space-y-4 mb-8 p-4 bg-indigo-50 rounded-lg border-l-4 border-indigo-500">
+        <h2 class="text-lg font-bold text-indigo-600">0. Selecione o Aparelho</h2>
+        
+        <!-- Dropdown de Modelos com Optgroups -->
+        <div>
+            <label for="model_select" class="block text-sm font-medium text-gray-700">Escolha o Modelo a Comparar</label>
+            <select id="model_select" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" onchange="populateDeviceData()">
+                <option value="s23_ultra">Samsung Galaxy S23 Ultra</option>
+                
+                <optgroup label="Samsung Galaxy S / Z / FE">
+                    <option value="s24_ultra">Galaxy S24 Ultra</option>
+                    <option value="s24_plus">Galaxy S24+</option>
+                    <option value="s24_base">Galaxy S24</option>
+                    <option value="s24_fe">Galaxy S24 FE</option>
+                    <option value="s23_ultra">Galaxy S23 Ultra</option>
+                    <option value="s23_base">Galaxy S23</option>
+                    <option value="s23_fe">Galaxy S23 FE</option>
+                    <option value="s21_fe">Galaxy S21 FE</option>
+                    <option value="z_fold_6">Galaxy Z Fold6</option>
+                    <option value="z_flip_6">Galaxy Z Flip6</option>
+                    <option value="z_fold_5">Galaxy Z Fold5</option>
+                    <option value="z_flip_5">Galaxy Z Flip5</option>
+                </optgroup>
+                
+                <optgroup label="Samsung Galaxy A / M">
+                    <option value="m55_5g">Galaxy M55 5G</option>
+                    <option value="m35_5g">Galaxy M35 5G</option>
+                    <option value="m15_5g">Galaxy M15 5G</option>
+                    <option value="a55_5g">Galaxy A55 5G</option>
+                    <option value="a35_5g">Galaxy A35 5G</option>
+                    <option value="a54_5g">Galaxy A54 5G</option>
+                    <option value="a34_5g">Galaxy A34 5G</option>
+                    <option value="a25_5g">Galaxy A25 5G</option>
+                    <option value="a16_5g">Galaxy A16 5G</option>
+                    <option value="a15_5g">Galaxy A15 5G</option>
+                    <option value="a15_4g">Galaxy A15 4G</option>
+                    <option value="a06">Galaxy A06</option>
+                    <option value="a05s">Galaxy A05s</option>
+                    <option value="a05">Galaxy A05</option>
+                </optgroup>
+
+                <optgroup label="Apple iPhone">
+                    <option value="iphone_16_pro_max">iPhone 16 Pro Max</option>
+                    <option value="iphone_16_pro">iPhone 16 Pro</option>
+                    <option value="iphone_16_plus">iPhone 16 Plus</option>
+                    <option value="iphone_16">iPhone 16</option>
+                    <option value="iphone_15_pro_max">iPhone 15 Pro Max</option>
+                    <option value="iphone_15_pro">iPhone 15 Pro</option>
+                    <option value="iphone_15_plus">iPhone 15 Plus</option>
+                    <option value="iphone_15">iPhone 15</option>
+                    <option value="iphone_14_pro_max">iPhone 14 Pro Max</option>
+                    <option value="iphone_14_pro">iPhone 14 Pro</option>
+                    <option value="iphone_14_plus">iPhone 14 Plus</option>
+                    <option value="iphone_14">iPhone 14</option>
+                    <option value="iphone_13">iPhone 13</option>
+                    <option value="iphone_11">iPhone 11</option>
+                    <option value="iphone_se_3">iPhone SE (3ª Geração)</option>
+                </optgroup>
+                
+                <optgroup label="Xiaomi / Redmi / POCO">
+                    <option value="xiaomi_mix_fold_4">Xiaomi Mix Fold 4</option>
+                    <option value="xiaomi_mix_flip">Xiaomi Mix Flip</option>
+                    <option value="xiaomi_14_ultra">Xiaomi 14 Ultra</option>
+                    <option value="xiaomi_14t_pro">Xiaomi 14T Pro</option>
+                    <option value="xiaomi_14">Xiaomi 14</option>
+                    <option value="xiaomi_13t_pro">Xiaomi 13T Pro</option>
+                    <option value="xiaomi_13t">Xiaomi 13T</option>
+                    <option value="xiaomi_13">Xiaomi 13</option>
+                    <option value="redmi_turbo_3">Redmi Turbo 3</option>
+                    <option value="redmi_note_13_pro_plus">Redmi Note 13 Pro+ 5G</option>
+                    <option value="redmi_note_13_pro_5g">Redmi Note 13 Pro 5G</option>
+                    <option value="redmi_note_13_5g">Redmi Note 13 5G</option>
+                    <option value="redmi_note_13_4g">Redmi Note 13 4G</option>
+                    <option value="redmi_note_12s">Redmi Note 12S</option>
+                    <option value="redmi_14c">Redmi 14C</option>
+                    <option value="redmi_13">Redmi 13</option>
+                    <option value="redmi_13c">Redmi 13C</option>
+                    <option value="redmi_12">Redmi 12</option>
+                    <option value="poco_f6_pro">POCO F6 Pro</option>
+                    <option value="poco_f6">POCO F6</option>
+                    <option value="poco_f5">POCO F5</option>
+                    <option value="poco_f4_gt">POCO F4 GT</option>
+                    <option value="poco_x6_pro">POCO X6 Pro</option>
+                    <option value="poco_x6">POCO X6</option>
+                    <option value="poco_x5_pro">POCO X5 Pro</option>
+                    <option value="poco_m6_pro">POCO M6 Pro</option>
+                    <option value="poco_c65">POCO C65</option>
+                </optgroup>
+                
+                <optgroup label="Motorola">
+                    <option value="razr_50_ultra">Motorola Razr 50 Ultra</option>
+                    <option value="razr_40_ultra">Motorola Razr 40 Ultra</option>
+                    <option value="edge_50_ultra">Motorola Edge 50 Ultra</option>
+                    <option value="edge_50_pro">Motorola Edge 50 Pro</option>
+                    <option value="edge_50_fusion">Motorola Edge 50 Fusion</option>
+                    <option value="edge_40_neo">Motorola Edge 40 Neo</option>
+                    <option value="edge_40">Motorola Edge 40</option>
+                    <option value="moto_g85_5g">Moto G85 5G</option>
+                    <option value="moto_g84_5g">Moto G84 5G</option>
+                    <option value="moto_g54_5g">Moto G54 5G</option>
+                    <option value="moto_g53_5g">Moto G53 5G</option>
+                    <option value="moto_g34_5g">Moto G34 5G</option>
+                    <option value="moto_g24">Moto G24</option>
+                    <option value="moto_g14">Moto G14</option>
+                    <option value="moto_g04s">Moto G04s</option>
+                    <option value="moto_g04">Moto G04</option>
+                </optgroup>
+                
+                <optgroup label="Realme / Tecno / Black Shark">
+                    <option value="realme_gt_6">Realme GT 6</option>
+                    <option value="realme_gt_6t">Realme GT 6T</option>
+                    <option value="realme_13_pro_plus">Realme 13 Pro+</option>
+                    <option value="realme_12_pro_plus">Realme 12 Pro+</option>
+                    <option value="realme_12_plus_5g">Realme 12+ 5G</option>
+                    <option value="realme_11_pro_plus">Realme 11 Pro+</option>
+                    <option value="realme_narzo_70_pro">Realme Narzo 70 Pro</option>
+                    <option value="realme_c67">Realme C67</option>
+                    <option value="realme_c63">Realme C63</option>
+                    <option value="realme_c55">Realme C55</option>
+                    <option value="realme_c53">Realme C53</option>
+                    <option value="realme_note_50">Realme Note 50</option>
+                    <option value="tecno_camon_30_premier">Tecno Camon 30 Premier</option>
+                    <option value="tecno_pova_6_pro">Tecno Pova 6 Pro</option>
+                    <option value="black_shark_5_pro">Black Shark 5 Pro</option>
+                </optgroup>
+
+                <optgroup label="Google / Nothing / Sony / CMF">
+                    <option value="pixel_9_pro_xl">Google Pixel 9 Pro XL</option>
+                    <option value="pixel_9_pro_fold">Google Pixel 9 Pro Fold</option>
+                    <option value="pixel_8a">Google Pixel 8a</option>
+                    <option value="pixel_8">Google Pixel 8</option>
+                    <option value="nothing_phone_2">Nothing Phone (2)</option>
+                    <option value="nothing_phone_2a_plus">Nothing Phone (2a) Plus</option>
+                    <option value="cmf_phone_1">CMF Phone 1</option>
+                    <option value="sony_xperia_1_vi">Sony Xperia 1 VI</option>
+                    <option value="sony_xperia_5_v">Sony Xperia 5 V</option>
+                    <option value="sony_xperia_10_vi">Sony Xperia 10 VI</option>
+                </optgroup>
+                
+                <optgroup label="Nubia / RedMagic / OnePlus">
+                    <option value="nubia_redmagic_10_pro_plus">RedMagic 10 Pro+</option>
+                    <option value="nubia_redmagic_10_pro">RedMagic 10 Pro</option>
+                    <option value="nubia_redmagic_9s_pro">RedMagic 9S Pro</option>
+                    <option value="nubia_redmagic_9_pro">RedMagic 9 Pro</option>
+                    <option value="oneplus_open">OnePlus Open</option>
+                    <option value="oneplus_12">OnePlus 12</option>
+                    <option value="oneplus_12r">OnePlus 12R</option>
+                    <option value="oneplus_nord_4">OnePlus Nord 4</option>
+                    <option value="nubia_z70_ultra">Nubia Z70 Ultra</option>
+                    <option value="nubia_z60_ultra">Nubia Z60 Ultra</option>
+                    <option value="nubia_flip_5g">Nubia Flip 5G</option>
+                    <option value="nubia_focus_pro_5g">Nubia Focus Pro 5G</option>
+                    <option value="nubia_neo_2_5g">Nubia Neo 2 5G</option>
+                    <option value="nubia_music">Nubia Music</option>
+                    <option value="nubia_v60_design">Nubia V60 Design</option>
+                    <option value="nubia_mavricks_5g">Nubia Mavricks 5G</option>
+                </optgroup>
+
+                <optgroup label="Huawei / Honor / Oppo / Vivo">
+                    <option value="huawei_pura_70_ultra">Huawei Pura 70 Ultra</option>
+                    <option value="huawei_pura_70_pro">Huawei Pura 70 Pro</option>
+                    <option value="huawei_mate_60_pro">Huawei Mate 60 Pro</option>
+                    <option value="huawei_mate_x5">Huawei Mate X5</option>
+                    <option value="huawei_nova_12s">Huawei Nova 12s</option>
+                    <option value="honor_magic_v2">Honor Magic V2</option>
+                    <option value="honor_magic_6_pro">Honor Magic 6 Pro</option>
+                    <option value="honor_magic_6_lite">Honor Magic 6 Lite</option>
+                    <option value="honor_200_pro">Honor 200 Pro</option>
+                    <option value="honor_90">Honor 90</option>
+                    <option value="honor_x8b">Honor X8b</option>
+                    <option value="oppo_find_x7_ultra">Oppo Find X7 Ultra</option>
+                    <option value="oppo_reno_12_pro">Oppo Reno 12 Pro</option>
+                    <option value="oppo_reno_11_f">Oppo Reno 11 F</option>
+                    <option value="oppo_find_n3_flip">Oppo Find N3 Flip</option>
+                    <option value="vivo_x100_ultra">Vivo X100 Ultra</option>
+                    <option value="vivo_x100_pro">Vivo X100 Pro</option>
+                    <option value="vivo_v40">Vivo V40</option>
+                    <option value="vivo_v30_lite">Vivo V30 Lite</option>
+                </optgroup>
+
+                <optgroup label="Outros / Personalização">
+                    <option value="infinix_note_40_pro">Infinix Note 40 Pro</option>
+                    <option value="infinix_note_40_5g">Infinix Note 40 5G</option>
+                    <option value="infinix_hot_40_pro">Infinix Hot 40 Pro</option>
+                    <option value="infinix_hot_40i">Infinix Hot 40i</option>
+                    <option value="infinix_smart_8">Infinix Smart 8</option>
+                    <option value="asus_zenfone_11_ultra">Asus Zenfone 11 Ultra</option>
+                    <option value="asus_rog_phone_8">ASUS ROG Phone 8</option>
+                    <option value="custom">Outro Aparelho (Personalizar)</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <!-- Versão Base (RAM/Armazenamento - Preenchido Automaticamente) -->
+        <div class="flex space-x-4">
+            <div class="w-1/2">
+                <label class="block text-xs font-medium text-gray-700">Versão Base (RAM)</label>
+                <input type="text" id="base_ram" class="mt-1 block w-full px-3 py-2 border rounded-md input-readonly" readonly>
+            </div>
+             <div class="w-1/2">
+                <label class="block text-xs font-medium text-gray-700">Versão Base (Armazenamento)</label>
+                <input type="text" id="base_storage" class="mt-1 block w-full px-3 py-2 border rounded-md input-readonly" readonly>
+            </div>
+        </div>
+
+        <!-- Versão Upgrade (RAM/Armazenamento - Preenchido Automaticamente) -->
+        <div class="flex space-x-4">
+            <div class="w-1/2">
+                <label class="block text-xs font-medium text-gray-700">Versão Upgrade (RAM)</label>
+                <input type="text" id="upgrade_ram" class="mt-1 block w-full px-3 py-2 border rounded-md input-readonly" readonly>
+            </div>
+            <div class="w-1/2">
+                <label class="block text-xs font-medium text-gray-700">Versão Upgrade (Armazenamento)</label>
+                <input type="text" id="upgrade_storage" class="mt-1 block w-full px-3 py-2 border rounded-md input-readonly" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção de Preços -->
+    <div class="space-y-4 mb-8 p-4 bg-gray-50 rounded-lg border-l-4 border-gray-500">
+        <h2 class="text-lg font-bold text-gray-700">1. Ajuste os Preços (R$)</h2>
+        
+        <!-- Preço Versão Base -->
+        <div>
+            <label for="price_base" class="block text-sm font-medium text-gray-700" id="label_price_base">Preço da Versão Base</label>
+            <input type="number" id="price_base" value="6500" min="0" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" oninput="calculateValue()">
+        </div>
+
+        <!-- Preço Versão Upgrade -->
+        <div>
+            <label for="price_upgrade" class="block text-sm font-medium text-gray-700" id="label_price_upgrade">Preço da Versão Upgrade</label>
+            <input type="number" id="price_upgrade" value="7200" min="0" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" oninput="calculateValue()">
+        </div>
+    </div>
+
+    <!-- Seção de Uso (Mantida) -->
+    <div class="space-y-6 mb-8 p-4 bg-indigo-50 rounded-lg border-l-4 border-indigo-500">
+        <h2 class="text-lg font-bold text-indigo-600">2. Seu Perfil de Uso</h2>
+        
+        <!-- Necessidade de Armazenamento -->
+        <div>
+            <label for="storage_need" class="block text-sm font-medium text-gray-700">Necessidade de Armazenamento Extra</label>
+            <input type="range" id="storage_need" min="0" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" oninput="calculateValue()">
+            <div class="slider-label">
+                <span>Uso Nuvem / Moderado</span>
+                <span>Muitos Arquivos/Vídeos (Essencial)</span>
+            </div>
+        </div>
+
+        <!-- Multitarefa -->
+        <div>
+            <label for="multitasking_need" class="block text-sm font-medium text-gray-700">Intensidade de Multitarefa (RAM)</label>
+            <input type="range" id="multitasking_need" min="0" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" oninput="calculateValue()">
+            <div class="slider-label">
+                <span>Uso Básico (RAM Base)</span>
+                <span>Muitos Apps/Edição (RAM Extra)</span>
+            </div>
+        </div>
+
+        <!-- Jogos Pesados -->
+        <div>
+            <label for="gaming_need" class="block text-sm font-medium text-gray-700">Frequência de Jogos Pesados</label>
+            <input type="range" id="gaming_need" min="0" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" oninput="calculateValue()">
+            <div class="slider-label">
+                <span>Só jogos casuais</span>
+                <span>Gamer Competitivo (Máxima Fluidez)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção de Resultado -->
+    <div class="p-6 rounded-xl text-center shadow-inner transition duration-500" id="result_card">
+        <h3 class="text-xl font-bold mb-2 text-gray-800">3. Análise e Recomendação</h3>
+        <p class="text-gray-600 mb-4" id="price_summary"></p>
+        
+        <!-- Placar de Valor -->
+        <div class="text-4xl font-extrabold mb-4 text-indigo-700" id="value_score_display">--</div>
+        
+        <!-- Mensagem de Recomendação -->
+        <p class="text-lg font-semibold" id="recommendation_text">Aguardando seus dados...</p>
+        <p class="text-sm text-gray-500 mt-2" id="detail_text"></p>
+    </div>
+
+</div>
+
+<script>
+    // --- Configurações dos Aparelhos Pré-Definidos (LISTA AMPLIADA E ATUALIZADA) ---
+    const DEVICE_CONFIGS = {
+        // --- SAMSUNG GALAXY ---
+        's24_ultra': { name: "Galaxy S24 Ultra", base: { ram: '8GB', storage: '256GB', price: 6500 }, upgrade: { ram: '12GB', storage: '512GB', price: 7200 } },
+        's24_plus': { name: "Galaxy S24+", base: { ram: '8GB', storage: '256GB', price: 5500 }, upgrade: { ram: '12GB', storage: '512GB', price: 6100 } },
+        's24_base': { name: "Galaxy S24", base: { ram: '8GB', storage: '128GB', price: 4900 }, upgrade: { ram: '8GB', storage: '256GB', price: 5300 } },
+        's24_fe': { name: "Galaxy S24 FE", base: { ram: '8GB', storage: '128GB', price: 3500 }, upgrade: { ram: '8GB', storage: '256GB', price: 3900 } },
+        's23_ultra': { name: "Galaxy S23 Ultra", base: { ram: '8GB', storage: '256GB', price: 5800 }, upgrade: { ram: '12GB', storage: '512GB', price: 6500 } },
+        's23_base': { name: "Galaxy S23", base: { ram: '8GB', storage: '128GB', price: 4200 }, upgrade: { ram: '8GB', storage: '256GB', price: 4600 } },
+        's23_fe': { name: "Galaxy S23 FE", base: { ram: '8GB', storage: '128GB', price: 3000 }, upgrade: { ram: '8GB', storage: '256GB', price: 3400 } },
+        's21_fe': { name: "Galaxy S21 FE", base: { ram: '6GB', storage: '128GB', price: 1900 }, upgrade: { ram: '8GB', storage: '256GB', price: 2300 } },
+        'z_fold_6': { name: "Galaxy Z Fold6", base: { ram: '12GB', storage: '256GB', price: 9000 }, upgrade: { ram: '16GB', storage: '512GB', price: 10200 } },
+        'z_flip_6': { name: "Galaxy Z Flip6", base: { ram: '8GB', storage: '256GB', price: 6000 }, upgrade: { ram: '12GB', storage: '512GB', price: 6700 } },
+        'z_fold_5': { name: "Galaxy Z Fold5", base: { ram: '12GB', storage: '256GB', price: 7500 }, upgrade: { ram: '12GB', storage: '512GB', price: 8200 } },
+        'z_flip_5': { name: "Galaxy Z Flip5", base: { ram: '8GB', storage: '256GB', price: 4000 }, upgrade: { ram: '8GB', storage: '512GB', price: 4500 } },
+        // Samsung A/M Series
+        'm55_5g': { name: "Galaxy M55 5G", base: { ram: '8GB', storage: '128GB', price: 2500 }, upgrade: { ram: '12GB', storage: '256GB', price: 2800 } },
+        'm35_5g': { name: "Galaxy M35 5G", base: { ram: '6GB', storage: '128GB', price: 1800 }, upgrade: { ram: '8GB', storage: '256GB', price: 2100 } },
+        'm15_5g': { name: "Galaxy M15 5G", base: { ram: '4GB', storage: '128GB', price: 1100 }, upgrade: { ram: '6GB', storage: '128GB', price: 1300 } },
+        'a55_5g': { name: "Galaxy A55 5G", base: { ram: '8GB', storage: '128GB', price: 2000 }, upgrade: { ram: '8GB', storage: '256GB', price: 2300 } },
+        'a35_5g': { name: "Galaxy A35 5G", base: { ram: '6GB', storage: '128GB', price: 1600 }, upgrade: { ram: '8GB', storage: '256GB', price: 1900 } },
+        'a54_5g': { name: "Galaxy A54 5G", base: { ram: '6GB', storage: '128GB', price: 1400 }, upgrade: { ram: '8GB', storage: '256GB', price: 1700 } },
+        'a34_5g': { name: "Galaxy A34 5G", base: { ram: '6GB', storage: '128GB', price: 1300 }, upgrade: { ram: '8GB', storage: '256GB', price: 1600 } },
+        'a25_5g': { name: "Galaxy A25 5G", base: { ram: '6GB', storage: '128GB', price: 1200 }, upgrade: { ram: '8GB', storage: '256GB', price: 1400 } },
+        'a16_5g': { name: "Galaxy A16 5G", base: { ram: '4GB', storage: '128GB', price: 1000 }, upgrade: { ram: '6GB', storage: '128GB', price: 1200 } },
+        'a15_5g': { name: "Galaxy A15 5G", base: { ram: '4GB', storage: '128GB', price: 900 }, upgrade: { ram: '6GB', storage: '128GB', price: 1100 } },
+        'a15_4g': { name: "Galaxy A15 4G", base: { ram: '4GB', storage: '128GB', price: 800 }, upgrade: { ram: '6GB', storage: '128GB', price: 1000 } },
+        'a06': { name: "Galaxy A06", base: { ram: '4GB', storage: '64GB', price: 700 }, upgrade: { ram: '4GB', storage: '128GB', price: 850 } },
+        'a05s': { name: "Galaxy A05s", base: { ram: '4GB', storage: '128GB', price: 700 }, upgrade: { ram: '6GB', storage: '128GB', price: 900 } },
+        'a05': { name: "Galaxy A05", base: { ram: '4GB', storage: '64GB', price: 600 }, upgrade: { ram: '4GB', storage: '128GB', price: 750 } },
+
+        // --- APPLE iPHONE ---
+        'iphone_16_pro_max': { name: "iPhone 16 Pro Max", base: { ram: '8GB', storage: '256GB', price: 10500 }, upgrade: { ram: '8GB', storage: '512GB', price: 11500 } },
+        'iphone_16_pro': { name: "iPhone 16 Pro", base: { ram: '8GB', storage: '256GB', price: 9000 }, upgrade: { ram: '8GB', storage: '512GB', price: 9900 } },
+        'iphone_16_plus': { name: "iPhone 16 Plus", base: { ram: '6GB', storage: '128GB', price: 7500 }, upgrade: { ram: '6GB', storage: '256GB', price: 8100 } },
+        'iphone_16': { name: "iPhone 16", base: { ram: '6GB', storage: '128GB', price: 6800 }, upgrade: { ram: '6GB', storage: '256GB', price: 7400 } },
+        'iphone_15_pro_max': { name: "iPhone 15 Pro Max", base: { ram: '8GB', storage: '256GB', price: 8500 }, upgrade: { ram: '8GB', storage: '512GB', price: 9300 } },
+        'iphone_15_pro': { name: "iPhone 15 Pro", base: { ram: '8GB', storage: '128GB', price: 7500 }, upgrade: { ram: '8GB', storage: '256GB', price: 8200 } },
+        'iphone_15_plus': { name: "iPhone 15 Plus", base: { ram: '6GB', storage: '128GB', price: 6500 }, upgrade: { ram: '6GB', storage: '256GB', price: 7200 } },
+        'iphone_15': { name: "iPhone 15", base: { ram: '6GB', storage: '128GB', price: 5800 }, upgrade: { ram: '6GB', storage: '256GB', price: 6500 } },
+        'iphone_14_pro_max': { name: "iPhone 14 Pro Max", base: { ram: '6GB', storage: '128GB', price: 6500 }, upgrade: { ram: '6GB', storage: '256GB', price: 7200 } },
+        'iphone_14_pro': { name: "iPhone 14 Pro", base: { ram: '6GB', storage: '128GB', price: 5500 }, upgrade: { ram: '6GB', storage: '256GB', price: 6200 } },
+        'iphone_14_plus': { name: "iPhone 14 Plus", base: { ram: '6GB', storage: '128GB', price: 5000 }, upgrade: { ram: '6GB', storage: '256GB', price: 5600 } },
+        'iphone_14': { name: "iPhone 14", base: { ram: '6GB', storage: '128GB', price: 4500 }, upgrade: { ram: '6GB', storage: '256GB', price: 5000 } },
+        'iphone_13': { name: "iPhone 13", base: { ram: '4GB', storage: '128GB', price: 3800 }, upgrade: { ram: '4GB', storage: '256GB', price: 4200 } },
+        'iphone_11': { name: "iPhone 11", base: { ram: '4GB', storage: '64GB', price: 2500 }, upgrade: { ram: '4GB', storage: '128GB', price: 2900 } },
+        'iphone_se_3': { name: "iPhone SE (3ª Geração)", base: { ram: '4GB', storage: '64GB', price: 2800 }, upgrade: { ram: '4GB', storage: '128GB', price: 3200 } },
+
+        // --- XIAOMI / REDMI / POCO ---
+        'xiaomi_mix_fold_4': { name: "Xiaomi Mix Fold 4", base: { ram: '16GB', storage: '512GB', price: 9500 }, upgrade: { ram: '16GB', storage: '1TB', price: 10500 } },
+        'xiaomi_mix_flip': { name: "Xiaomi Mix Flip", base: { ram: '12GB', storage: '256GB', price: 6000 }, upgrade: { ram: '12GB', storage: '512GB', price: 6600 } },
+        'xiaomi_14_ultra': { name: "Xiaomi 14 Ultra", base: { ram: '12GB', storage: '512GB', price: 7800 }, upgrade: { ram: '16GB', storage: '1TB', price: 8900 } },
+        'xiaomi_14t_pro': { name: "Xiaomi 14T Pro", base: { ram: '12GB', storage: '256GB', price: 6000 }, upgrade: { ram: '16GB', storage: '512GB', price: 6800 } },
+        'xiaomi_14': { name: "Xiaomi 14", base: { ram: '8GB', storage: '256GB', price: 5000 }, upgrade: { ram: '12GB', storage: '512GB', price: 5600 } },
+        'xiaomi_13t_pro': { name: "Xiaomi 13T Pro", base: { ram: '12GB', storage: '256GB', price: 4500 }, upgrade: { ram: '12GB', storage: '512GB', price: 5000 } },
+        'xiaomi_13t': { name: "Xiaomi 13T", base: { ram: '8GB', storage: '256GB', price: 3100 }, upgrade: { ram: '12GB', storage: '512GB', price: 3500 } },
+        'xiaomi_13': { name: "Xiaomi 13", base: { ram: '8GB', storage: '256GB', price: 4000 }, upgrade: { ram: '12GB', storage: '512GB', price: 4500 } },
+        'redmi_turbo_3': { name: "Redmi Turbo 3", base: { ram: '12GB', storage: '256GB', price: 3000 }, upgrade: { ram: '16GB', storage: '512GB', price: 3500 } },
+        'redmi_note_13_pro_plus': { name: "Redmi Note 13 Pro+ 5G", base: { ram: '8GB', storage: '256GB', price: 2500 }, upgrade: { ram: '12GB', storage: '512GB', price: 2900 } },
+        'redmi_note_13_pro_5g': { name: "Redmi Note 13 Pro 5G", base: { ram: '8GB', storage: '128GB', price: 1800 }, upgrade: { ram: '8GB', storage: '256GB', price: 2100 } },
+        'redmi_note_13_5g': { name: "Redmi Note 13 5G", base: { ram: '6GB', storage: '128GB', price: 1300 }, upgrade: { ram: '8GB', storage: '256GB', price: 1600 } },
+        'redmi_note_13_4g': { name: "Redmi Note 13 4G", base: { ram: '6GB', storage: '128GB', price: 1100 }, upgrade: { ram: '8GB', storage: '256GB', price: 1400 } },
+        'redmi_note_12s': { name: "Redmi Note 12S", base: { ram: '6GB', storage: '128GB', price: 1000 }, upgrade: { ram: '8GB', storage: '256GB', price: 1250 } },
+        'redmi_14c': { name: "Redmi 14C", base: { ram: '4GB', storage: '128GB', price: 800 }, upgrade: { ram: '6GB', storage: '128GB', price: 950 } },
+        'redmi_13': { name: "Redmi 13", base: { ram: '4GB', storage: '128GB', price: 750 }, upgrade: { ram: '6GB', storage: '128GB', price: 900 } },
+        'redmi_13c': { name: "Redmi 13C", base: { ram: '4GB', storage: '128GB', price: 700 }, upgrade: { ram: '6GB', storage: '128GB', price: 900 } },
+        'redmi_12': { name: "Redmi 12", base: { ram: '4GB', storage: '128GB', price: 700 }, upgrade: { ram: '6GB', storage: '128GB', price: 850 } },
+        'poco_f6_pro': { name: "POCO F6 Pro", base: { ram: '12GB', storage: '256GB', price: 3500 }, upgrade: { ram: '16GB', storage: '512GB', price: 4000 } },
+        'poco_f6': { name: "POCO F6", base: { ram: '8GB', storage: '256GB', price: 3000 }, upgrade: { ram: '12GB', storage: '512GB', price: 3400 } },
+        'poco_f5': { name: "POCO F5", base: { ram: '8GB', storage: '256GB', price: 2500 }, upgrade: { ram: '12GB', storage: '512GB', price: 2900 } },
+        'poco_f4_gt': { name: "POCO F4 GT", base: { ram: '8GB', storage: '128GB', price: 3000 }, upgrade: { ram: '12GB', storage: '256GB', price: 3400 } },
+        'poco_x6_pro': { name: "POCO X6 Pro", base: { ram: '8GB', storage: '256GB', price: 2100 }, upgrade: { ram: '12GB', storage: '512GB', price: 2500 } },
+        'poco_x6': { name: "POCO X6", base: { ram: '8GB', storage: '256GB', price: 1700 }, upgrade: { ram: '12GB', storage: '512GB', price: 2000 } },
+        'poco_x5_pro': { name: "POCO X5 Pro", base: { ram: '6GB', storage: '128GB', price: 1500 }, upgrade: { ram: '8GB', storage: '256GB', price: 1800 } },
+        'poco_m6_pro': { name: "POCO M6 Pro", base: { ram: '8GB', storage: '256GB', price: 1500 }, upgrade: { ram: '12GB', storage: '512GB', price: 1800 } },
+        'poco_c65': { name: "POCO C65", base: { ram: '4GB', storage: '128GB', price: 650 }, upgrade: { ram: '6GB', storage: '128GB', price: 800 } },
+
+        // --- MOTOROLA ---
+        'razr_50_ultra': { name: "Motorola Razr 50 Ultra", base: { ram: '12GB', storage: '256GB', price: 6500 }, upgrade: { ram: '12GB', storage: '512GB', price: 7200 } },
+        'razr_40_ultra': { name: "Motorola Razr 40 Ultra", base: { ram: '8GB', storage: '256GB', price: 4800 }, upgrade: { ram: '12GB', storage: '512GB', price: 5400 } },
+        'edge_50_ultra': { name: "Motorola Edge 50 Ultra", base: { ram: '12GB', storage: '512GB', price: 5500 }, upgrade: { ram: '16GB', storage: '1TB', price: 6500 } },
+        'edge_50_pro': { name: "Motorola Edge 50 Pro", base: { ram: '12GB', storage: '256GB', price: 4200 }, upgrade: { ram: '12GB', storage: '512GB', price: 4600 } },
+        'edge_50_fusion': { name: "Motorola Edge 50 Fusion", base: { ram: '8GB', storage: '256GB', price: 2300 }, upgrade: { ram: '12GB', storage: '512GB', price: 2700 } },
+        'edge_40_neo': { name: "Motorola Edge 40 Neo", base: { ram: '8GB', storage: '256GB', price: 2000 }, upgrade: { ram: '12GB', storage: '256GB', price: 2200 } },
+        'edge_40': { name: "Motorola Edge 40", base: { ram: '8GB', storage: '256GB', price: 2500 }, upgrade: { ram: '12GB', storage: '256GB', price: 2750 } },
+        'moto_g85_5g': { name: "Moto G85 5G", base: { ram: '8GB', storage: '256GB', price: 2000 }, upgrade: { ram: '12GB', storage: '512GB', price: 2300 } },
+        'moto_g84_5g': { name: "Moto G84 5G", base: { ram: '8GB', storage: '128GB', price: 1500 }, upgrade: { ram: '12GB', storage: '256GB', price: 1800 } },
+        'moto_g54_5g': { name: "Moto G54 5G", base: { ram: '4GB', storage: '128GB', price: 1000 }, upgrade: { ram: '8GB', storage: '256GB', price: 1300 } },
+        'moto_g53_5g': { name: "Moto G53 5G", base: { ram: '4GB', storage: '128GB', price: 900 }, upgrade: { ram: '6GB', storage: '128GB', price: 1100 } },
+        'moto_g34_5g': { name: "Moto G34 5G", base: { ram: '4GB', storage: '128GB', price: 900 }, upgrade: { ram: '8GB', storage: '128GB', price: 1100 } },
+        'moto_g24': { name: "Moto G24", base: { ram: '4GB', storage: '128GB', price: 800 }, upgrade: { ram: '8GB', storage: '128GB', price: 1000 } },
+        'moto_g14': { name: "Moto G14", base: { ram: '4GB', storage: '128GB', price: 750 }, upgrade: { ram: '4GB', storage: '256GB', price: 900 } },
+        'moto_g04s': { name: "Moto G04s", base: { ram: '3GB', storage: '64GB', price: 600 }, upgrade: { ram: '4GB', storage: '128GB', price: 750 } },
+        'moto_g04': { name: "Moto G04", base: { ram: '3GB', storage: '64GB', price: 600 }, upgrade: { ram: '4GB', storage: '128GB', price: 750 } },
+
+        // --- REALME / TECNO / BLACK SHARK ---
+        'realme_gt_6': { name: "Realme GT 6", base: { ram: '12GB', storage: '256GB', price: 3800 }, upgrade: { ram: '16GB', storage: '512GB', price: 4400 } },
+        'realme_gt_6t': { name: "Realme GT 6T", base: { ram: '8GB', storage: '256GB', price: 3200 }, upgrade: { ram: '12GB', storage: '512GB', price: 3700 } },
+        'realme_13_pro_plus': { name: "Realme 13 Pro+", base: { ram: '8GB', storage: '256GB', price: 2800 }, upgrade: { ram: '12GB', storage: '512GB', price: 3200 } },
+        'realme_12_pro_plus': { name: "Realme 12 Pro+", base: { ram: '8GB', storage: '128GB', price: 2400 }, upgrade: { ram: '12GB', storage: '256GB', price: 2700 } },
+        'realme_12_plus_5g': { name: "Realme 12+ 5G", base: { ram: '8GB', storage: '256GB', price: 2000 }, upgrade: { ram: '12GB', storage: '512GB', price: 2300 } },
+        'realme_11_pro_plus': { name: "Realme 11 Pro+", base: { ram: '8GB', storage: '256GB', price: 1800 }, upgrade: { ram: '12GB', storage: '512GB', price: 2100 } },
+        'realme_narzo_70_pro': { name: "Realme Narzo 70 Pro", base: { ram: '8GB', storage: '128GB', price: 1600 }, upgrade: { ram: '8GB', storage: '256GB', price: 1800 } },
+        'realme_c67': { name: "Realme C67", base: { ram: '6GB', storage: '128GB', price: 1100 }, upgrade: { ram: '8GB', storage: '256GB', price: 1300 } },
+        'realme_c63': { name: "Realme C63", base: { ram: '4GB', storage: '128GB', price: 900 }, upgrade: { ram: '6GB', storage: '128GB', price: 1100 } },
+        'realme_c55': { name: "Realme C55", base: { ram: '6GB', storage: '128GB', price: 900 }, upgrade: { ram: '8GB', storage: '256GB', price: 1100 } },
+        'realme_c53': { name: "Realme C53", base: { ram: '6GB', storage: '128GB', price: 800 }, upgrade: { ram: '6GB', storage: '256GB', price: 950 } },
+        'realme_note_50': { name: "Realme Note 50", base: { ram: '3GB', storage: '64GB', price: 600 }, upgrade: { ram: '4GB', storage: '128GB', price: 750 } },
+        'tecno_camon_30_premier': { name: "Tecno Camon 30 Premier", base: { ram: '12GB', storage: '512GB', price: 3500 }, upgrade: { ram: '16GB', storage: '1TB', price: 4000 } },
+        'tecno_pova_6_pro': { name: "Tecno Pova 6 Pro", base: { ram: '8GB', storage: '256GB', price: 1800 }, upgrade: { ram: '12GB', storage: '512GB', price: 2100 } },
+        'black_shark_5_pro': { name: "Black Shark 5 Pro", base: { ram: '8GB', storage: '128GB', price: 3500 }, upgrade: { ram: '12GB', storage: '256GB', price: 4000 } },
+
+        // --- GOOGLE / NOTHING / SONY / CMF ---
+        'pixel_9_pro_xl': { name: "Google Pixel 9 Pro XL", base: { ram: '12GB', storage: '256GB', price: 7800 }, upgrade: { ram: '16GB', storage: '512GB', price: 8700 } },
+        'pixel_9_pro_fold': { name: "Google Pixel 9 Pro Fold", base: { ram: '12GB', storage: '256GB', price: 10000 }, upgrade: { ram: '16GB', storage: '512GB', price: 11500 } },
+        'pixel_8a': { name: "Google Pixel 8a", base: { ram: '8GB', storage: '128GB', price: 3200 }, upgrade: { ram: '8GB', storage: '256GB', price: 3600 } },
+        'pixel_8': { name: "Google Pixel 8", base: { ram: '8GB', storage: '128GB', price: 4500 }, upgrade: { ram: '8GB', storage: '256GB', price: 4900 } },
+        'nothing_phone_2': { name: "Nothing Phone (2)", base: { ram: '8GB', storage: '128GB', price: 3000 }, upgrade: { ram: '12GB', storage: '256GB', price: 3400 } },
+        'nothing_phone_2a_plus': { name: "Nothing Phone (2a) Plus", base: { ram: '8GB', storage: '128GB', price: 2200 }, upgrade: { ram: '12GB', storage: '256GB', price: 2600 } },
+        'cmf_phone_1': { name: "CMF Phone 1", base: { ram: '6GB', storage: '128GB', price: 1500 }, upgrade: { ram: '8GB', storage: '256GB', price: 1800 } },
+        'sony_xperia_1_vi': { name: "Sony Xperia 1 VI", base: { ram: '12GB', storage: '256GB', price: 7000 }, upgrade: { ram: '12GB', storage: '512GB', price: 7700 } },
+        'sony_xperia_5_v': { name: "Sony Xperia 5 V", base: { ram: '8GB', storage: '128GB', price: 4500 }, upgrade: { ram: '8GB', storage: '256GB', price: 4900 } },
+        'sony_xperia_10_vi': { name: "Sony Xperia 10 VI", base: { ram: '6GB', storage: '128GB', price: 2500 }, upgrade: { ram: '8GB', storage: '256GB', price: 2800 } },
+
+        // --- NUBIA / REDMAGIC / ONEPLUS ---
+        'nubia_redmagic_10_pro_plus': { name: "RedMagic 10 Pro+", base: { ram: '16GB', storage: '512GB', price: 7500 }, upgrade: { ram: '24GB', storage: '1TB', price: 8800 } },
+        'nubia_redmagic_10_pro': { name: "RedMagic 10 Pro", base: { ram: '12GB', storage: '256GB', price: 6500 }, upgrade: { ram: '16GB', storage: '512GB', price: 7500 } },
+        'nubia_redmagic_9s_pro': { name: "RedMagic 9S Pro", base: { ram: '12GB', storage: '256GB', price: 6000 }, upgrade: { ram: '16GB', storage: '512GB', price: 7000 } },
+        'nubia_redmagic_9_pro': { name: "RedMagic 9 Pro", base: { ram: '12GB', storage: '256GB', price: 5800 }, upgrade: { ram: '16GB', storage: '512GB', price: 6800 } },
+        'oneplus_open': { name: "OnePlus Open", base: { ram: '16GB', storage: '512GB', price: 8000 }, upgrade: { ram: '16GB', storage: '1TB', price: 8900 } },
+        'oneplus_12': { name: "OnePlus 12", base: { ram: '12GB', storage: '256GB', price: 5500 }, upgrade: { ram: '16GB', storage: '512GB', price: 6100 } },
+        'oneplus_12r': { name: "OnePlus 12R", base: { ram: '8GB', storage: '128GB', price: 3800 }, upgrade: { ram: '16GB', storage: '256GB', price: 4300 } },
+        'oneplus_nord_4': { name: "OnePlus Nord 4", base: { ram: '8GB', storage: '128GB', price: 2500 }, upgrade: { ram: '12GB', storage: '256GB', price: 2800 } },
+        'nubia_z70_ultra': { name: "Nubia Z70 Ultra", base: { ram: '12GB', storage: '256GB', price: 5000 }, upgrade: { ram: '16GB', storage: '512GB', price: 5600 } },
+        'nubia_z60_ultra': { name: "Nubia Z60 Ultra", base: { ram: '8GB', storage: '256GB', price: 4500 }, upgrade: { ram: '12GB', storage: '512GB', price: 5100 } },
+        'nubia_flip_5g': { name: "Nubia Flip 5G", base: { ram: '8GB', storage: '256GB', price: 4000 }, upgrade: { ram: '12GB', storage: '512GB', price: 4500 } },
+        'nubia_focus_pro_5g': { name: "Nubia Focus Pro 5G", base: { ram: '8GB', storage: '256GB', price: 2000 }, upgrade: { ram: '12GB', storage: '512GB', price: 2300 } },
+        'nubia_neo_2_5g': { name: "Nubia Neo 2 5G", base: { ram: '8GB', storage: '128GB', price: 1500 }, upgrade: { ram: '12GB', storage: '256GB', price: 1800 } },
+        'nubia_music': { name: "Nubia Music", base: { ram: '4GB', storage: '128GB', price: 800 }, upgrade: { ram: '8GB', storage: '256GB', price: 1000 } },
+        'nubia_v60_design': { name: "Nubia V60 Design", base: { ram: '6GB', storage: '128GB', price: 1200 }, upgrade: { ram: '8GB', storage: '256GB', price: 1400 } },
+        'nubia_mavricks_5g': { name: "Nubia Mavricks 5G", base: { ram: '8GB', storage: '256GB', price: 1700 }, upgrade: { ram: '12GB', storage: '256GB', price: 2000 } },
+
+        // --- HUAWEI / HONOR / OPPO / VIVO ---
+        'huawei_pura_70_ultra': { name: "Huawei Pura 70 Ultra", base: { ram: '16GB', storage: '512GB', price: 9000 }, upgrade: { ram: '16GB', storage: '1TB', price: 10000 } },
+        'huawei_pura_70_pro': { name: "Huawei Pura 70 Pro", base: { ram: '12GB', storage: '256GB', price: 6500 }, upgrade: { ram: '12GB', storage: '512GB', price: 7200 } },
+        'huawei_mate_60_pro': { name: "Huawei Mate 60 Pro", base: { ram: '12GB', storage: '256GB', price: 6000 }, upgrade: { ram: '12GB', storage: '512GB', price: 6700 } },
+        'huawei_mate_x5': { name: "Huawei Mate X5", base: { ram: '12GB', storage: '512GB', price: 11000 }, upgrade: { ram: '16GB', storage: '1TB', price: 12500 } },
+        'huawei_nova_12s': { name: "Huawei Nova 12s", base: { ram: '8GB', storage: '256GB', price: 2500 }, upgrade: { ram: '8GB', storage: '512GB', price: 2900 } },
+        'honor_magic_v2': { name: "Honor Magic V2", base: { ram: '16GB', storage: '512GB', price: 8500 }, upgrade: { ram: '16GB', storage: '1TB', price: 9500 } },
+        'honor_magic_6_pro': { name: "Honor Magic 6 Pro", base: { ram: '12GB', storage: '512GB', price: 6000 }, upgrade: { ram: '16GB', storage: '1TB', price: 7000 } },
+        'honor_magic_6_lite': { name: "Honor Magic 6 Lite", base: { ram: '8GB', storage: '256GB', price: 1800 }, upgrade: { ram: '12GB', storage: '512GB', price: 2100 } },
+        'honor_200_pro': { name: "Honor 200 Pro", base: { ram: '12GB', storage: '256GB', price: 3500 }, upgrade: { ram: '12GB', storage: '512GB', price: 3900 } },
+        'honor_90': { name: "Honor 90", base: { ram: '8GB', storage: '256GB', price: 2500 }, upgrade: { ram: '12GB', storage: '512GB', price: 2900 } },
+        'honor_x8b': { name: "Honor X8b", base: { ram: '8GB', storage: '128GB', price: 1400 }, upgrade: { ram: '8GB', storage: '256GB', price: 1600 } },
+        'oppo_find_x7_ultra': { name: "Oppo Find X7 Ultra", base: { ram: '12GB', storage: '256GB', price: 6800 }, upgrade: { ram: '16GB', storage: '512GB', price: 7500 } },
+        'oppo_reno_12_pro': { name: "Oppo Reno 12 Pro", base: { ram: '12GB', storage: '256GB', price: 3500 }, upgrade: { ram: '16GB', storage: '512GB', price: 4000 } },
+        'oppo_reno_11_f': { name: "Oppo Reno 11 F", base: { ram: '8GB', storage: '128GB', price: 2000 }, upgrade: { ram: '8GB', storage: '256GB', price: 2300 } },
+        'oppo_find_n3_flip': { name: "Oppo Find N3 Flip", base: { ram: '12GB', storage: '256GB', price: 5000 }, upgrade: { ram: '12GB', storage: '512GB', price: 5600 } },
+        'vivo_x100_ultra': { name: "Vivo X100 Ultra", base: { ram: '12GB', storage: '256GB', price: 6000 }, upgrade: { ram: '16GB', storage: '512GB', price: 6800 } },
+        'vivo_x100_pro': { name: "Vivo X100 Pro", base: { ram: '12GB', storage: '256GB', price: 5000 }, upgrade: { ram: '16GB', storage: '512GB', price: 5600 } },
+        'vivo_v40': { name: "Vivo V40", base: { ram: '8GB', storage: '256GB', price: 2500 }, upgrade: { ram: '12GB', storage: '512GB', price: 2800 } },
+        'vivo_v30_lite': { name: "Vivo V30 Lite", base: { ram: '8GB', storage: '128GB', price: 1800 }, upgrade: { ram: '12GB', storage: '256GB', price: 2100 } },
+
+        // --- INFINIX ---
+        'infinix_note_40_pro': { name: "Infinix Note 40 Pro", base: { ram: '8GB', storage: '256GB', price: 1900 }, upgrade: { ram: '12GB', storage: '512GB', price: 2200 } },
+        'infinix_note_40_5g': { name: "Infinix Note 40 5G", base: { ram: '8GB', storage: '128GB', price: 1600 }, upgrade: { ram: '8GB', storage: '256GB', price: 1800 } },
+        'infinix_hot_40_pro': { name: "Infinix Hot 40 Pro", base: { ram: '8GB', storage: '128GB', price: 1300 }, upgrade: { ram: '8GB', storage: '256GB', price: 1500 } },
+        'infinix_hot_40i': { name: "Infinix Hot 40i", base: { ram: '4GB', storage: '128GB', price: 800 }, upgrade: { ram: '8GB', storage: '256GB', price: 1000 } },
+        'infinix_smart_8': { name: "Infinix Smart 8", base: { ram: '3GB', storage: '64GB', price: 600 }, upgrade: { ram: '4GB', storage: '128GB', price: 750 } },
+
+        // --- OUTROS ---
+        'asus_zenfone_11_ultra': { name: "Asus Zenfone 11 Ultra", base: { ram: '12GB', storage: '256GB', price: 5200 }, upgrade: { ram: '16GB', storage: '512GB', price: 5800 } },
+        'asus_rog_phone_8': { name: "ASUS ROG Phone 8", base: { ram: '12GB', storage: '256GB', price: 6000 }, upgrade: { ram: '16GB', storage: '512GB', price: 7000 } },
+        
+        // PERSONALIZADO
+        'custom': { name: "Aparelho Personalizado", base: { ram: 'RAM Base', storage: '256GB', price: 0 }, upgrade: { ram: 'RAM Extra', storage: '512GB', price: 0 } }
+    };
+
+    // Define os pesos máximos para cada fator de upgrade (Total 100 pontos)
+    const MAX_STORAGE_SCORE = 50; 
+    const MAX_RAM_SCORE = 30;     
+    const MAX_GAMING_SCORE = 20;  
+    const TOTAL_MAX_SCORE = MAX_STORAGE_SCORE + MAX_RAM_SCORE + MAX_GAMING_SCORE;
+
+    // Função para preencher os campos com base na seleção
+    function populateDeviceData() {
+        const selector = document.getElementById('model_select');
+        const selectedKey = selector.value;
+        const config = DEVICE_CONFIGS[selectedKey];
+
+        // Atualizar os campos de especificação (readonly)
+        document.getElementById('base_ram').value = config.base.ram;
+        document.getElementById('base_storage').value = config.base.storage;
+        document.getElementById('upgrade_ram').value = config.upgrade.ram;
+        document.getElementById('upgrade_storage').value = config.upgrade.storage;
+        
+        // Atualizar os preços iniciais
+        document.getElementById('price_base').value = config.base.price;
+        document.getElementById('price_upgrade').value = config.upgrade.price;
+
+        // Atualizar os labels dos preços para refletir a especificação
+        document.getElementById('label_price_base').textContent = `1. Preço da Versão Base (${config.base.ram} / ${config.base.storage}):`;
+        document.getElementById('label_price_upgrade').textContent = `2. Preço da Versão Upgrade (${config.upgrade.ram} / ${config.upgrade.storage}):`;
+
+        calculateValue();
+    }
+
+    // Lógica principal de cálculo (Mantida)
+    function calculateValue() {
+        // 1. Pegar Inputs
+        const priceBase = parseFloat(document.getElementById('price_base').value) || 0;
+        const priceUpgrade = parseFloat(document.getElementById('price_upgrade').value) || 0;
+        const versionBase = `${document.getElementById('base_ram').value} / ${document.getElementById('base_storage').value}`;
+        const versionUpgrade = `${document.getElementById('upgrade_ram').value} / ${document.getElementById('upgrade_storage').value}`;
+        
+        const storageNeed = parseFloat(document.getElementById('storage_need').value) / 100;
+        const multitaskingNeed = parseFloat(document.getElementById('multitasking_need').value) / 100;
+        const gamingNeed = parseFloat(document.getElementById('gaming_need').value) / 100;
+
+        const resultCard = document.getElementById('result_card');
+        const priceSummary = document.getElementById('price_summary');
+        const valueScoreDisplay = document.getElementById('value_score_display');
+        const recommendationText = document.getElementById('recommendation_text');
+        const detailText = document.getElementById('detail_text');
+
+        if (priceBase <= 0 || priceUpgrade <= 0 || priceBase >= priceUpgrade) {
+            if (priceBase <= 0 || priceUpgrade <= 0) {
+                 priceSummary.textContent = "Por favor, ajuste os preços nos campos acima.";
+                 recommendationText.textContent = "Aguardando preços válidos.";
+            } else if (priceBase >= priceUpgrade) {
+                // Preço de Upgrade é igual ou menor. Compra obrigatória.
+                const priceDifference = priceUpgrade - priceBase;
+                priceSummary.textContent = `A versão Upgrade é R$ ${Math.abs(priceDifference).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} mais barata.`;
+                valueScoreDisplay.textContent = "100/100 Pts.";
+                recommendationText.textContent = `COMPRA OBRIGATÓRIA: ${versionUpgrade}`;
+                detailText.textContent = `A versão mais potente está mais barata ou com preço igual! Leve o máximo de recursos sem custo extra.`;
+                resultCard.className = "p-6 rounded-xl text-center shadow-inner transition duration-500 bg-green-100 border-green-500";
+                return;
+            }
+           
+            valueScoreDisplay.textContent = "--";
+            resultCard.className = "p-6 rounded-xl text-center shadow-inner transition duration-500 bg-gray-100";
+            detailText.textContent = "";
+            return;
+        }
+
+        // 2. Calcular o Custo da Diferença
+        const priceDiff = priceUpgrade - priceBase;
+        const priceDiffFormatted = priceDiff.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+        
+        priceSummary.textContent = `O upgrade para ${versionUpgrade} custa R$ ${priceDiffFormatted} a mais.`;
+        
+        // 3. Calcular a Pontuação de Benefício (Baseada no Uso)
+        const storageBenefit = storageNeed * MAX_STORAGE_SCORE;
+        const ramBenefit = multitaskingNeed * MAX_RAM_SCORE;
+        const gamingBenefit = gamingNeed * MAX_GAMING_SCORE;
+        
+        const totalBenefitScore = storageBenefit + ramBenefit + gamingBenefit; // Score de 0 a 100
+
+        // 4. Determinar a Recomendação (Lógica de Valor)
+        let threshold; 
+
+        // Ajusta o limite de pontuação de benefício baseado no custo do upgrade
+        if (priceDiff <= 150) {
+            threshold = 40; // Upgrade barato, fácil de justificar
+        } else if (priceDiff <= 350) {
+            threshold = 60; // Upgrade moderado, exige uso mais intenso
+        } else {
+            threshold = 80; // Upgrade caro, só vale para usuários extremos
+        }
+
+        let recommendation = "";
+        let detail = "";
+        let bgColor = "bg-gray-100";
+        
+        // 5. Aplicar a Recomendação
+        if (totalBenefitScore >= threshold) {
+            recommendation = `RECOMENDADO: ${versionUpgrade}`;
+            detail = `Seu uso é Alto. O investimento extra (R$ ${priceDiffFormatted}) é justificado pelo ganho de longevidade e desempenho.`;
+            bgColor = "bg-green-100 border-green-500";
+        } else if (totalBenefitScore < threshold && totalBenefitScore >= 30) {
+            recommendation = `BOM NEGÓCIO: ${versionBase}`;
+            detail = `Seu uso é Moderado. Economize! A versão ${versionBase} é a mais eficiente em termos de custo-benefício.`;
+            bgColor = "bg-yellow-100 border-yellow-500";
+        } else {
+            recommendation = `ECONOMIZE: ${versionBase}`;
+            detail = `Seu uso é Básico. A diferença de performance não será notada. A economia é a melhor escolha.`;
+            bgColor = "bg-blue-100 border-blue-500";
+        }
+        
+        // 6. Atualizar a Interface
+        valueScoreDisplay.textContent = `${totalBenefitScore.toFixed(0)}/${TOTAL_MAX_SCORE} Pts.`;
+        recommendationText.textContent = recommendation;
+        detailText.textContent = detail;
+        
+        // Ajustar cor do cartão
+        resultCard.className = `p-6 rounded-xl text-center shadow-inner transition duration-500 ${bgColor}`;
+    }
+
+    // Inicialização: Popula os dados do modelo padrão (Galaxy S23 Ultra) ao carregar a página
+    window.onload = () => {
+        // Seleciona S23 Ultra como padrão
+        document.getElementById('model_select').value = 's23_ultra'; 
+        populateDeviceData(); 
+    };
+
+</script>
+</body>
+</html>
+
